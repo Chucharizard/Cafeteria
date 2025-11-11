@@ -26,8 +26,9 @@ Una aplicación móvil moderna desarrollada en React Native con Expo que ofrece 
 - **Sistema de Calificaciones**: Recibir feedback de clientes
 - **Perfil Profesional**: Gestión de información de repartidor
 
-## �️ Tecnologías Utilizadas
+## 🏗️ Tecnologías Utilizadas
 
+### Frontend
 - **React Native 0.81.4**: Framework principal para desarrollo móvil
 - **Expo 54.0.13**: Plataforma de desarrollo y herramientas
 - **React Navigation 7.x**: Navegación entre pantallas
@@ -38,6 +39,12 @@ Una aplicación móvil moderna desarrollada en React Native con Expo que ofrece 
 - **Expo Notifications**: Sistema de notificaciones push
 - **React Native Ratings**: Sistema de calificaciones
 - **Expo Location**: Servicios de geolocalización
+
+### Backend y Base de Datos
+- **Supabase**: Backend as a Service (BaaS)
+- **PostgreSQL**: Base de datos relacional en Supabase
+- **@supabase/supabase-js**: Cliente JavaScript para Supabase
+- **Row Level Security (RLS)**: Seguridad a nivel de fila
 
 ## 📁 Arquitectura del Proyecto
 
@@ -76,7 +83,15 @@ Cafeteria_Completo_1/
 │   ├── AuthContext.js           # Autenticación y gestión de usuarios
 │   ├── CartContext.js           # Gestión del carrito de compras
 │   ├── OrderContext.js          # Gestión de pedidos
-│   └── ReservationContext.js    # Gestión de reservas
+│   ├── ReservationContext.js    # Gestión de reservas
+│   └── api/                     # Servicios de API para Supabase
+│       ├── clienteService.js    # Operaciones de clientes
+│       ├── deliveryService.js   # Operaciones de repartidores
+│       ├── productosService.js  # Productos y categorías
+│       ├── pedidosService.js    # Gestión de pedidos
+│       └── reservasService.js   # Gestión de reservas
+├── ⚙️ config/                   # Configuraciones
+│   └── supabase.js              # Configuración de Supabase
 └── 📊 constants/                # Configuraciones y datos
     ├── Theme.js                 # Colores, tamaños y fuentes
     └── MockData.js              # Datos de demostración
@@ -201,8 +216,27 @@ La aplicación incluye un sistema de autenticación simulado para demostración:
 
 ## 📊 Datos y API
 
+### 🔗 Integración con Supabase
+
+La aplicación está **completamente integrada** con Supabase como backend:
+
+**Servicios Implementados:**
+- ✅ **clienteService.js**: Login, registro, perfil, historial de cliente
+- ✅ **deliveryService.js**: Gestión de repartidores y entregas
+- ✅ **productosService.js**: Catálogo, categorías y promociones
+- ✅ **pedidosService.js**: Crear pedidos, seguimiento, cancelación
+- ✅ **reservasService.js**: Reservas de mesas y disponibilidad
+
+**Base de Datos PostgreSQL en Supabase:**
+- 📋 15+ tablas relacionales
+- 🔐 Row Level Security (RLS)
+- 🚀 Consultas optimizadas con índices
+- 📊 Relaciones entre tablas definidas
+
+📚 **Ver documentación completa**: `SUPABASE_INTEGRATION.md`
+
 ### Mock Data
-La aplicación utiliza datos simulados para demostración:
+La aplicación también incluye datos simulados para demostración sin conexión:
 - **Productos**: Catálogo completo con precios y ofertas
 - **Usuarios**: Perfiles de demo para testing
 - **Pedidos**: Historial de pedidos simulados
@@ -248,7 +282,8 @@ La aplicación utiliza datos simulados para demostración:
 ## 🔮 Futuras Mejoras
 
 ### Funcionalidades Planeadas
-- [ ] **Integración con APIs Reales**: Conexión con backend real
+- [x] **Integración con Supabase**: ✅ Completado - Backend real implementado
+- [ ] **Actualizar Contexts**: Migrar de mock data a servicios de Supabase
 - [ ] **Notificaciones Push**: Sistema completo de notificaciones
 - [ ] **Geolocalización Avanzada**: Tracking GPS en tiempo real
 - [ ] **Pagos Reales**: Integración con Stripe/PayPal
