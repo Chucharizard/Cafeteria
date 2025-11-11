@@ -7,19 +7,20 @@ import { supabase, DB_TABLES } from '../../config/supabase';
 // ==================== AUTENTICACIÓN ====================
 
 /**
- * Login de cliente
- * @param {string} telefono - Teléfono del cliente
- * @param {string} contrasena - Contraseña del cliente
+ * Login de cliente usando tabla usuarios
+ * @param {string} usuario - Usuario (puede ser teléfono, email, username)
+ * @param {string} password - Contraseña del cliente
  * @returns {Promise<{success: boolean, data: object|null, error: string|null}>}
  */
-export const loginCliente = async (telefono, contrasena) => {
+export const loginCliente = async (usuario, password) => {
   try {
     const { data, error } = await supabase
-      .from(DB_TABLES.CLIENTES)
+      .from(DB_TABLES.USUARIOS)
       .select('*')
-      .eq('telefono', telefono)
-      .eq('contrasena', contrasena)
+      .eq('usuario', usuario)
+      .eq('password', password)
       .eq('estado', true)
+      .eq('tipousuario', 4) // 4 = Cliente
       .single();
 
     if (error) {
@@ -27,11 +28,11 @@ export const loginCliente = async (telefono, contrasena) => {
     }
 
     if (!data) {
-      return { success: false, data: null, error: 'Cliente no encontrado' };
+      return { success: false, data: null, error: 'Usuario no encontrado' };
     }
 
     // Registrar login en log de usuario
-    await registrarLog(data.id.toString(), 'Login exitoso', 'Móvil');
+    await registrarLog(data.usuario, 'Login exitoso - Cliente', 'Móvil');
 
     return { success: true, data, error: null };
   } catch (error) {
@@ -41,33 +42,31 @@ export const loginCliente = async (telefono, contrasena) => {
 };
 
 /**
- * Registro de nuevo cliente
- * @param {object} clienteData - Datos del cliente
+ * Registro de nuevo cliente usando tabla usuarios
+ * @param {object} clienteData - Datos del cliente {usuario, password}
  * @returns {Promise<{success: boolean, data: object|null, error: string|null}>}
  */
 export const registerCliente = async (clienteData) => {
   try {
-    // Verificar si el teléfono ya existe
-    const { data: existingCliente } = await supabase
-      .from(DB_TABLES.CLIENTES)
-      .select('id')
-      .eq('telefono', clienteData.telefono)
+    // Verificar si el usuario ya existe
+    const { data: existingUser } = await supabase
+      .from(DB_TABLES.USUARIOS)
+      .select('usuario')
+      .eq('usuario', clienteData.usuario)
       .single();
 
-    if (existingCliente) {
-      return { success: false, data: null, error: 'El teléfono ya está registrado' };
+    if (existingUser) {
+      return { success: false, data: null, error: 'El usuario ya está registrado' };
     }
 
     // Crear nuevo cliente
     const { data, error } = await supabase
-      .from(DB_TABLES.CLIENTES)
+      .from(DB_TABLES.USUARIOS)
       .insert([{
-        nombre: clienteData.nombre,
-        telefono: clienteData.telefono,
-        contrasena: clienteData.contrasena,
-        direccion: clienteData.direccion || null,
-        preferenciacontacto: clienteData.preferenciacontacto || 'WhatsApp',
+        usuario: clienteData.usuario,
+        password: clienteData.password,
         estado: true,
+        tipousuario: 4, // 4 = Cliente
       }])
       .select()
       .single();
@@ -78,7 +77,7 @@ export const registerCliente = async (clienteData) => {
     }
 
     // Registrar en log
-    await registrarLog(data.id.toString(), 'Registro exitoso', 'Móvil');
+    await registrarLog(data.usuario, 'Registro exitoso - Cliente', 'Móvil');
 
     return { success: true, data, error: null };
   } catch (error) {
@@ -91,15 +90,16 @@ export const registerCliente = async (clienteData) => {
 
 /**
  * Obtener perfil completo del cliente
- * @param {number} clienteId - ID del cliente
+ * @param {string} usuario - Usuario del cliente
  * @returns {Promise<{success: boolean, data: object|null, error: string|null}>}
  */
-export const getClienteProfile = async (clienteId) => {
+export const getClienteProfile = async (usuario) => {
   try {
     const { data, error } = await supabase
-      .from(DB_TABLES.CLIENTES)
-      .select('*')
-      .eq('id', clienteId)
+      .from(DB_TABLES.USUARIOS)
+      .select('usuario, estado, tipousuario')
+      .eq('usuario', usuario)
+      .eq('tipousuario', 4)
       .single();
 
     if (error) {
@@ -115,16 +115,26 @@ export const getClienteProfile = async (clienteId) => {
 
 /**
  * Actualizar perfil del cliente
- * @param {number} clienteId - ID del cliente
- * @param {object} updates - Datos a actualizar
+ * @param {string} usuario - Usuario del cliente
+ * @param {object} updates - Datos a actualizar (solo campos permitidos: estado)
  * @returns {Promise<{success: boolean, data: object|null, error: string|null}>}
  */
-export const updateClienteProfile = async (clienteId, updates) => {
+export const updateClienteProfile = async (usuario, updates) => {
   try {
+    // Filtrar solo campos permitidos para actualizar
+    const allowedFields = ['estado'];
+    const filteredUpdates = {};
+    Object.keys(updates).forEach(key => {
+      if (allowedFields.includes(key)) {
+        filteredUpdates[key] = updates[key];
+      }
+    });
+
     const { data, error } = await supabase
-      .from(DB_TABLES.CLIENTES)
-      .update(updates)
-      .eq('id', clienteId)
+      .from(DB_TABLES.USUARIOS)
+      .update(filteredUpdates)
+      .eq('usuario', usuario)
+      .eq('tipousuario', 4)
       .select()
       .single();
 
@@ -133,7 +143,7 @@ export const updateClienteProfile = async (clienteId, updates) => {
       return { success: false, data: null, error: 'Error al actualizar perfil' };
     }
 
-    await registrarLog(clienteId.toString(), 'Perfil actualizado', 'Móvil');
+    await registrarLog(usuario, 'Perfil actualizado', 'Móvil');
 
     return { success: true, data, error: null };
   } catch (error) {
@@ -149,30 +159,32 @@ export const updateClienteProfile = async (clienteId, updates) => {
  * @param {string} newPassword - Nueva contraseña
  * @returns {Promise<{success: boolean, error: string|null}>}
  */
-export const changeClientePassword = async (clienteId, oldPassword, newPassword) => {
+export const changeClientePassword = async (usuario, oldPassword, newPassword) => {
   try {
     // Verificar contraseña actual
     const { data: cliente } = await supabase
-      .from(DB_TABLES.CLIENTES)
-      .select('contrasena')
-      .eq('id', clienteId)
+      .from(DB_TABLES.USUARIOS)
+      .select('password')
+      .eq('usuario', usuario)
+      .eq('tipousuario', 4)
       .single();
 
-    if (!cliente || cliente.contrasena !== oldPassword) {
+    if (!cliente || cliente.password !== oldPassword) {
       return { success: false, error: 'Contraseña actual incorrecta' };
     }
 
     // Actualizar contraseña
     const { error } = await supabase
-      .from(DB_TABLES.CLIENTES)
-      .update({ contrasena: newPassword })
-      .eq('id', clienteId);
+      .from(DB_TABLES.USUARIOS)
+      .update({ password: newPassword })
+      .eq('usuario', usuario)
+      .eq('tipousuario', 4);
 
     if (error) {
       return { success: false, error: 'Error al cambiar contraseña' };
     }
 
-    await registrarLog(clienteId.toString(), 'Contraseña cambiada', 'Móvil');
+    await registrarLog(usuario, 'Contraseña cambiada', 'Móvil');
 
     return { success: true, error: null };
   } catch (error) {

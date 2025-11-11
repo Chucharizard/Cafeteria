@@ -7,31 +7,49 @@ import { supabase, DB_TABLES, ESTADOS_PEDIDO } from '../../config/supabase';
 // ==================== AUTENTICACIÓN ====================
 
 /**
- * Login de repartidor
- * @param {string} telefono - Teléfono del repartidor
- * @param {string} password - Contraseña (puede usar nombre como password temporalmente)
+ * Login de repartidor usando tabla usuarios
+ * @param {string} usuario - Usuario (puede ser teléfono, email, username)
+ * @param {string} password - Contraseña del repartidor
  * @returns {Promise<{success: boolean, data: object|null, error: string|null}>}
  */
-export const loginDelivery = async (telefono, password) => {
+export const loginDelivery = async (usuario, password) => {
   try {
     const { data, error } = await supabase
-      .from(DB_TABLES.DELIVERY)
+      .from(DB_TABLES.USUARIOS)
       .select('*')
-      .eq('telefono', telefono)
+      .eq('usuario', usuario)
+      .eq('password', password)
       .eq('estado', true)
+      .eq('tipousuario', 5) // 5 = Delivery/Repartidor
       .single();
 
     if (error || !data) {
       return { success: false, data: null, error: 'Credenciales incorrectas' };
     }
 
-    // Por ahora, validación simple (puedes mejorar con hash de contraseña)
-    // Temporal: usa el nombre como contraseña o agrega campo password a la tabla
+    // Registrar login en log de usuario
+    await registrarLog(usuario, 'Login exitoso - Delivery', 'Móvil');
     
     return { success: true, data, error: null };
   } catch (error) {
     console.error('Error en loginDelivery:', error);
     return { success: false, data: null, error: 'Error al iniciar sesión' };
+  }
+};
+
+// Función auxiliar para registrar logs
+const registrarLog = async (usuarioId, accion, plataforma = 'Móvil') => {
+  try {
+    await supabase
+      .from(DB_TABLES.LOG_USUARIO)
+      .insert([{
+        usuario: usuarioId,
+        fecha: new Date().toISOString(),
+        accion,
+        plataforma,
+      }]);
+  } catch (error) {
+    console.error('Error al registrar log:', error);
   }
 };
 
