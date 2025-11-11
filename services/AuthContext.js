@@ -1,5 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { loginCliente, registerCliente, updateClienteProfile } from './api/clienteService';
+import { loginDelivery, registerDelivery, updateDeliveryProfile } from './api/deliveryService';
 
 const AuthContext = createContext();
 
@@ -36,53 +38,87 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const login = async (email, password, type) => {
+  const login = async (telefono, password, type) => {
     try {
-      // Simulate API call
-      const userData = {
-        id: Date.now(),
-        email,
-        name: type === 'delivery' ? 'Delivery User' : 'Customer',
-        phone: '+1234567890',
-        address: type === 'delivery' ? 'Delivery Address' : 'Customer Address',
-        profileImage: null,
-        activityLog: [],
-        favorites: [],
-        orders: [],
-      };
+      setLoading(true);
+      let result;
+      
+      // Llamar al servicio correcto según el tipo de usuario
+      if (type === 'user') {
+        result = await loginCliente(telefono, password);
+      } else if (type === 'delivery') {
+        result = await loginDelivery(telefono, password);
+      } else {
+        return { success: false, error: 'Tipo de usuario inválido' };
+      }
 
-      await AsyncStorage.setItem('user', JSON.stringify(userData));
-      await AsyncStorage.setItem('userType', type);
-      
-      setUser(userData);
-      setUserType(type);
-      
-      return { success: true };
+      // Verificar si el login fue exitoso
+      if (result.success && result.data) {
+        const userData = {
+          ...result.data,
+          profileImage: null,
+          activityLog: [],
+          favorites: [],
+          orders: [],
+        };
+        
+        await AsyncStorage.setItem('user', JSON.stringify(userData));
+        await AsyncStorage.setItem('userType', type);
+        
+        setUser(userData);
+        setUserType(type);
+        
+        return { success: true, data: userData };
+      } else {
+        return { success: false, error: result.error || 'Error al iniciar sesión' };
+      }
     } catch (error) {
-      return { success: false, error: error.message };
+      console.error('Error en login:', error);
+      return { success: false, error: 'Error al iniciar sesión' };
+    } finally {
+      setLoading(false);
     }
   };
 
   const register = async (userData, type) => {
     try {
-      const newUser = {
-        id: Date.now(),
-        ...userData,
-        profileImage: null,
-        activityLog: [],
-        favorites: [],
-        orders: [],
-      };
+      setLoading(true);
+      let result;
+      
+      // Llamar al servicio correcto según el tipo de usuario
+      if (type === 'user') {
+        result = await registerCliente(userData);
+      } else if (type === 'delivery') {
+        result = await registerDelivery(userData);
+      } else {
+        return { success: false, error: 'Tipo de usuario inválido' };
+      }
 
-      await AsyncStorage.setItem('user', JSON.stringify(newUser));
-      await AsyncStorage.setItem('userType', type);
-      
-      setUser(newUser);
-      setUserType(type);
-      
-      return { success: true };
+      // Verificar si el registro fue exitoso
+      if (result.success && result.data) {
+        const newUser = {
+          ...result.data,
+          profileImage: null,
+          activityLog: [],
+          favorites: [],
+          orders: [],
+        };
+        
+        await AsyncStorage.setItem('user', JSON.stringify(newUser));
+        await AsyncStorage.setItem('userType', type);
+        
+        setUser(newUser);
+        setUserType(type);
+        
+        return { success: true, data: newUser };
+      } else {
+        return { success: false, error: result.error || 'Error al registrar usuario' };
+      }
     } catch (error) {
-      return { success: false, error: error.message };
+      console.error('Error en register:', error);
+      return { success: false, error: 'Error al registrar usuario' };
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -99,12 +135,32 @@ export const AuthProvider = ({ children }) => {
 
   const updateUser = async (updatedData) => {
     try {
-      const updatedUser = { ...user, ...updatedData };
-      await AsyncStorage.setItem('user', JSON.stringify(updatedUser));
-      setUser(updatedUser);
-      return { success: true };
+      setLoading(true);
+      let result;
+      
+      // Llamar al servicio correcto según el tipo de usuario
+      if (userType === 'user') {
+        result = await updateClienteProfile(user.id, updatedData);
+      } else if (userType === 'delivery') {
+        result = await updateDeliveryProfile(user.id, updatedData);
+      } else {
+        return { success: false, error: 'Tipo de usuario inválido' };
+      }
+
+      // Si la actualización fue exitosa, actualizar el estado local
+      if (result.success && result.data) {
+        const updatedUser = { ...user, ...result.data };
+        await AsyncStorage.setItem('user', JSON.stringify(updatedUser));
+        setUser(updatedUser);
+        return { success: true, data: updatedUser };
+      } else {
+        return { success: false, error: result.error || 'Error al actualizar perfil' };
+      }
     } catch (error) {
-      return { success: false, error: error.message };
+      console.error('Error en updateUser:', error);
+      return { success: false, error: 'Error al actualizar perfil' };
+    } finally {
+      setLoading(false);
     }
   };
 
