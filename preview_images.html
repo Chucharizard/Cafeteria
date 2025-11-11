@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vista Previa - Imágenes de Productos Cafetería</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1E3A8A, #3B82F6);
+            margin: 0;
+            padding: 20px;
+            color: #1E293B;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #1E3A8A;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        
+        .category-section {
+            margin-bottom: 40px;
+        }
+        
+        .category-title {
+            font-size: 1.8em;
+            color: #1E3A8A;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3B82F6;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px 12px 0 0;
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #1E293B;
+            margin-bottom: 8px;
+        }
+        
+        .product-description {
+            color: #64748B;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .product-price {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #3B82F6;
+        }
+        
+        .offer-badge {
+            background: #DC2626;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.8em;
+            display: inline-block;
+            margin-left: 10px;
+        }
+        
+        .rating {
+            color: #F59E0B;
+            margin-top: 8px;
+        }
+        
+        .ingredients {
+            font-size: 0.8em;
+            color: #64748B;
+            margin-top: 8px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍵 Vista Previa - Productos de Cafetería</h1>
+        
+        <!-- CAFÉS -->
+        <div class="category-section">
+            <h2 class="category-title">☕ Cafés</h2>
+            <div class="products-grid">
+                <!-- Espresso Tradicional -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=500&h=600&fit=crop&auto=format&q=80" alt="Espresso Tradicional" class="product-image">
+                    <div class="product-info">
+                        <div class="product-name">Espresso Tradicional</div>
+                        <div class="product-description">Café espresso clásico con rico aroma y sabor intenso</div>
+                        <div class="product-price">Bs 25.00</div>
+                        <div class="rating">⭐ 4.8 (124 reseñas)</div>
+                        <div class="ingredients">Café molido, Agua</div>
+                    </div>
+                </div>
+                
+                <!-- Cappuccino Cremoso -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?w=500&h=600&fit=crop&auto=format&q=80" alt="Cappuccino Cremoso" class="product-image">
+                    <div class="product-info">
+                        <div class="product-name">Cappuccino Cremoso <span class="offer-badge">¡OFERTA!</span></div>
+                        <div class="product-description">Espresso con leche espumada y canela en polvo</div>
+                        <div class="product-price">Bs 25.00 <s style="color: #64748B;">Bs 30.00</s></div>
+                        <div class="rating">⭐ 4.9 (89 reseñas)</div>
+                        <div class="ingredients">Espresso, Leche, Canela</div>
+                    </div>
+                </div>
+                
+                <!-- Latte Vainilla -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&h=600&fit=crop&auto=format&q=80" alt="Latte Vainilla" class="product-image">
+                    <div class="product-info">
+                        <div class="product-name">Latte Vainilla</div>
+                        <div class="product-description">Café latte con jarabe de vainilla natural</div>
+                        <div class="product-price">Bs 35.00</div>
+                        <div class="rating">⭐ 4.6 (78 reseñas)</div>
+                        <div class="ingredients">Espresso, Leche, Jarabe de vainilla</div>
+                    </div>
+                </div>
+                
+                <!-- Americano -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1497515114629-f71d768fd07c?w=500&h=600&fit=crop&auto=format&q=80" alt="Americano" class="product-image">
+                    <div class="product-info">
+                        <div class="product-name">Americano</div>
+                        <div class="product-description">Café americano suave y aromático, perfecto para cualquier momento</div>
+                        <div class="product-price">Bs 22.00</div>
+                        <div class="rating">⭐ 4.4 (87 reseñas)</div>
+                        <div class="ingredients">Café molido, Agua caliente</div>
+                    </div>
+                </div>
+                
+                <!-- Mocha -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=500&h=600&fit=crop&auto=format&q=80" alt="Mocha" class="product-image">
+                    <div class="product-info">
+                        <div class="product-name">Mocha</div>
+                        <div class="product-description">Deliciosa mezcla de café espresso con chocolate</div>
+                        <div class="product-price">Bs 33.00</div>
+                        <div class="rating">⭐ 4.7 (103 reseñas)</div>
+                        <div class="ingredients">Espresso, Chocolate, Leche, Crema</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PANADERÍA -->
+        <div class="category-section">
+            <h2 class="category-title">🥐 Panadería</h2>
+            <div class="products-grid">
+                <!-- Croissant de Mantequilla -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1549903072-7e6e0bedb7fb?w=500&h=600&fit=crop&auto=format&q=80" alt="Croissant de Mantequilla" class="product-image">
+                    <div class="product-info">
+                        <div class="product-name">Croissant de Mantequilla</div>
+                        <div class="product-description">Croissant artesanal horneado fresco cada mañana</div>
+                        <div class="product-price">Bs 20.00</div>
+                        <div class="rating">⭐ 4.7 (56 reseñas)</div>
+                        <div class="ingredients">Harina, Mantequilla, Huevo, Azúcar</div>
+                    </div>
+                </div>
+                
+                <!-- Muffin de Chocolate -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1607958996333-41aef7caefaa?w=500&h=600&fit=crop&auto=format&q=80" alt="Muffin de Chocolate" class="product-image">
+                    <div class="product-info">
+                        <div class="product-name">Muffin de Chocolate <span class="offer-badge">¡OFERTA!</span></div>
+                        <div class="product-description">Muffin esponjoso con chips de chocolate belga</div>
+                        <div class="product-price">Bs 15.00 <s style="color: #64748B;">Bs 18.00</s></div>
+                        <div class="rating">⭐ 4.6 (65 reseñas)</div>
+                        <div class="ingredients">Harina, Chocolate, Huevos, Mantequilla</div>
+                    </div>
+                </div>
+                
+                <!-- Donut Glaseado -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=500&h=600&fit=crop&auto=format&q=80" alt="Donut Glaseado" class="product-image">
+                    <div class="product-info">
+                        <div class="product-name">Donut Glaseado</div>
+                        <div class="product-description">Donut artesanal con glaseado de azúcar y colores</div>
+                        <div class="product-price">Bs 16.00</div>
+                        <div class="rating">⭐ 4.2 (89 reseñas)</div>
+                        <div class="ingredients">Harina, Azúcar, Huevos, Glaseado</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- COMIDA -->
+        <div class="category-section">
+            <h2 class="category-title">🍽️ Comida</h2>
+            <div class="products-grid">
+                <!-- Sandwich Club -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1553909489-cd47e0ef937f?w=500&h=600&fit=crop&auto=format&q=80" alt="Sandwich Club" class="product-image">
+                    <div class="product-info">
+                        <div class="product-name">Sandwich Club <span class="offer-badge">¡OFERTA!</span></div>
+                        <div class="product-description">Sandwich con pollo, bacon, lechuga y tomate</div>
+                        <div class="product-price">Bs 50.00 <s style="color: #64748B;">Bs 60.00</s></div>
+                        <div class="rating">⭐ 4.5 (92 reseñas)</div>
+                        <div class="ingredients">Pan integral, Pollo, Bacon, Lechuga, Tomate</div>
+                    </div>
+                </div>
+                
+                <!-- Ensalada César -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1512852939750-1305098529bf?w=500&h=600&fit=crop&auto=format&q=80" alt="Ensalada César" class="product-image">
+                    <div class="product-info">
+                        <div class="product-name">Ensalada César</div>
+                        <div class="product-description">Ensalada fresca con pollo, crutones y aderezo césar</div>
+                        <div class="product-price">Bs 45.00</div>
+                        <div class="rating">⭐ 4.3 (78 reseñas)</div>
+                        <div class="ingredients">Lechuga romana, Pollo, Crutones, Parmesano, Aderezo césar</div>
+                    </div>
+                </div>
+                
+                <!-- Bagel con Salmón -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=500&h=600&fit=crop&auto=format&q=80" alt="Bagel con Salmón" class="product-image">
+                    <div class="product-info">
+                        <div class="product-name">Bagel con Salmón <span class="offer-badge">¡OFERTA!</span></div>
+                        <div class="product-description">Bagel tostado con salmón ahumado, queso crema y alcaparras</div>
+                        <div class="product-price">Bs 48.00 <s style="color: #64748B;">Bs 55.00</s></div>
+                        <div class="rating">⭐ 4.6 (43 reseñas)</div>
+                        <div class="ingredients">Bagel, Salmón ahumado, Queso crema, Alcaparras, Cebolla</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- POSTRES -->
+        <div class="category-section">
+            <h2 class="category-title">🍰 Postres</h2>
+            <div class="products-grid">
+                <!-- Cheesecake de Fresa -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=500&h=600&fit=crop&auto=format&q=80" alt="Cheesecake de Fresa" class="product-image">
+                    <div class="product-info">
+                        <div class="product-name">Cheesecake de Fresa</div>
+                        <div class="product-description">Delicioso cheesecake con salsa de fresas frescas</div>
+                        <div class="product-price">Bs 38.00</div>
+                        <div class="rating">⭐ 4.9 (134 reseñas)</div>
+                        <div class="ingredients">Queso crema, Fresas, Galletas, Azúcar</div>
+                    </div>
+                </div>
+                
+                <!-- Brownie con Helado -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500&h=600&fit=crop&auto=format&q=80" alt="Brownie con Helado" class="product-image">
+                    <div class="product-info">
+                        <div class="product-name">Brownie con Helado</div>
+                        <div class="product-description">Brownie tibio de chocolate con helado de vainilla</div>
+                        <div class="product-price">Bs 32.00</div>
+                        <div class="rating">⭐ 4.8 (156 reseñas)</div>
+                        <div class="ingredients">Chocolate, Nueces, Helado de vainilla</div>
+                    </div>
+                </div>
+                
+                <!-- Tiramisu -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=500&h=600&fit=crop&auto=format&q=80" alt="Tiramisu" class="product-image">
+                    <div class="product-info">
+                        <div class="product-name">Tiramisu</div>
+                        <div class="product-description">Postre italiano con mascarpone, café y cacao</div>
+                        <div class="product-price">Bs 42.00</div>
+                        <div class="rating">⭐ 4.9 (128 reseñas)</div>
+                        <div class="ingredients">Mascarpone, Ladyfingers, Café espresso, Cacao</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- BEBIDAS -->
+        <div class="category-section">
+            <h2 class="category-title">🥤 Bebidas</h2>
+            <div class="products-grid">
+                <!-- Frappé de Caramelo -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500&h=600&fit=crop&auto=format&q=80" alt="Frappé de Caramelo" class="product-image">
+                    <div class="product-info">
+                        <div class="product-name">Frappé de Caramelo</div>
+                        <div class="product-description">Bebida fría con café, caramelo y crema batida</div>
+                        <div class="product-price">Bs 28.00</div>
+                        <div class="rating">⭐ 4.7 (92 reseñas)</div>
+                        <div class="ingredients">Café, Caramelo, Leche, Hielo, Crema</div>
+                    </div>
+                </div>
+                
+                <!-- Smoothie de Fresa -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=500&h=600&fit=crop&auto=format&q=80" alt="Smoothie de Fresa" class="product-image">
+                    <div class="product-info">
+                        <div class="product-name">Smoothie de Fresa</div>
+                        <div class="product-description">Smoothie refrescante de fresas con yogurt y miel</div>
+                        <div class="product-price">Bs 24.00</div>
+                        <div class="rating">⭐ 4.5 (71 reseñas)</div>
+                        <div class="ingredients">Fresas frescas, Yogurt, Miel, Hielo</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px; padding: 20px; background: #F8FAFC; border-radius: 12px;">
+            <h3 style="color: #1E3A8A; margin-bottom: 10px;">✨ ¡Imágenes Mejoradas!</h3>
+            <p style="color: #64748B; margin: 0;">Todas las imágenes han sido actualizadas con URLs específicas de alta calidad que representan exactamente cada producto de la cafetería.</p>
+            <p style="color: #64748B; margin: 10px 0 0 0;"><strong>Total de productos:</strong> 16 productos en 5 categorías</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,3 @@
+anonpublic: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNmYXh4bGNwYWdnYmR6ZWp1a2F6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjI4NDcxNDMsImV4cCI6MjA3ODQyMzE0M30.a96273lW-RfBQAjvhDtmAEjf-ECUq0bH3vxx2U38M2Q
+
+URL: https://sfaxxlcpaggbdzejukaz.supabase.co
